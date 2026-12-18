@@ -331,6 +331,11 @@ public class FirstPersonController : MonoBehaviour
             Jump();
         }
 
+        if (enableJump && Input.GetKeyDown(jumpKey) && !isGrounded)
+        {
+            Jump();
+        }
+
         #endregion
 
         #region Crouch
@@ -461,6 +466,21 @@ public class FirstPersonController : MonoBehaviour
 
     private void Jump()
     {
+        // Is this good code, no...
+        if (!isGrounded || sprintRemaining > 1.0f)
+        {
+            rb.AddForce(0f, jumpPower * 0.25f, 0f, ForceMode.Impulse);
+
+            sprintRemaining -= 0.85f;
+            if (sprintRemaining <= 0)
+            {
+                isSprinting = false;
+                isSprintCooldown = true;
+            }
+
+
+        }
+
         // Adds force to the player rigidbody to jump
         if (isGrounded)// || (isGrounded && isSprinting))
         {
@@ -469,7 +489,7 @@ public class FirstPersonController : MonoBehaviour
         }
 
         // When crouched and using toggle system, will uncrouch for a jump
-        if(isCrouched && !holdToCrouch)
+        if (isCrouched && !holdToCrouch)
         {
             Crouch();
         }
